@@ -1,3 +1,4 @@
 .build/
 MacDirStat.app/
 MacDirStat.zip
+.DS_Store

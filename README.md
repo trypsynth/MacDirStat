@@ -4,7 +4,7 @@ A small disk usage app for the Mac, in the spirit of WinDirStat. Pick a drive, p
 
 ## Download
 
-Get `MacDirStat.zip` from the [Releases](https://github.com/TheQuinbox/MacDirStat/releases) page, unzip it, and move `MacDirStat.app` to Applications. Requires macOS 15 or later.
+Get `MacDirStat.zip` from the [Releases](https://github.com/trypsynth/MacDirStat/releases) page, unzip it, and move `MacDirStat.app` to Applications. Requires macOS 15 or later.
 
 To scan everything, give the app Full Disk Access in System Settings > Privacy & Security > Full Disk Access. Without it, protected folders show as empty.
 
