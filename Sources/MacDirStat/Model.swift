@@ -29,12 +29,19 @@ extension Int64 {
 	var fraction = 0.0
 	var rootURL = URL(filePath: "/")
 	var currentPath = ""
+	var hasFullDiskAccess = true
 	private var progress: ScanProgress?
 	private static let pollInterval = Duration.milliseconds(250)
 	// Used space includes snapshots and other APFS volumes the scan never sees, so never claim done early.
 	private static let maxFraction = 0.99
+	// Only apps with Full Disk Access can open the system privacy database, so opening it doubles as the check.
+	private static let privacyDatabase = "/Library/Application Support/com.apple.TCC/TCC.db"
+	private static let fullDiskAccessSettings = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles")!
 	func refresh() {
 		volumes = Volume.all()
+		let fd = open(Self.privacyDatabase, O_RDONLY)
+		if fd >= 0 { close(fd) }
+		hasFullDiskAccess = fd >= 0
 		if !volumes.contains(where: { $0.id == selection }) { selection = volumes.first?.id }
 	}
 
@@ -64,6 +71,10 @@ extension Int64 {
 
 	func stop() {
 		progress?.cancelled.store(true, ordering: .relaxed)
+	}
+
+	func openFullDiskAccessSettings() {
+		NSWorkspace.shared.open(Self.fullDiskAccessSettings)
 	}
 
 	func showInFinder(_ node: Node) {

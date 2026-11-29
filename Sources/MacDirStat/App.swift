@@ -51,10 +51,16 @@ struct DrivesView: View {
 					.keyboardShortcut(.defaultAction)
 					.disabled(model.selection == nil)
 					.accessibilityHint("Scans the selected drive")
+				if !model.hasFullDiskAccess {
+					Button("Grant Full Disk Access") { model.openFullDiskAccessSettings() }
+						.accessibilityHint("Opens System Settings so the scan can read every folder without asking")
+				}
 			}
 			.padding()
 		}
 		.onAppear { model.refresh() }
+		// Coming back from System Settings is when access may have changed.
+		.onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in model.refresh() }
 	}
 }
 
